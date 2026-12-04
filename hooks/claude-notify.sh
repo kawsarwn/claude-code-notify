@@ -28,10 +28,11 @@ if [ -n "${CLAUDE_NOTIFY_DRY_RUN:-}" ]; then
   exit 0
 fi
 
-# Stay quiet while you're looking at the app Claude runs in. Idle for a minute (or locked) counts as away.
+# "Finished" stays quiet while you're looking at the app Claude runs in; idle for a minute (or locked) counts as away.
+# "Needs your input" always shows: hooks can't tell which chat is open, and it may be a different one.
 front=$(lsappinfo info -only bundleid "$(lsappinfo front)" 2>/dev/null | sed -n 's/.*[Bb]undle[A-Za-z]*"*="\([^"]*\)".*/\1/p' | head -1)
 idle=$(ioreg -c IOHIDSystem | awk '/HIDIdleTime/ {print int($NF/1000000000); exit}')
-if [ -n "${__CFBundleIdentifier:-}" ] && [ "$front" = "$__CFBundleIdentifier" ] && [ "${idle:-0}" -lt 60 ]; then
+if [ "$event" = "Stop" ] && [ -n "${__CFBundleIdentifier:-}" ] && [ "$front" = "$__CFBundleIdentifier" ] && [ "${idle:-0}" -lt 60 ]; then
   exit 0
 fi
 
