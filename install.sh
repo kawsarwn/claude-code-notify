@@ -5,7 +5,7 @@ cd "$(dirname "$0")"
 
 APP="$HOME/.claude/ClaudeNotify.app"
 HOOK="$HOME/.claude/hooks/claude-notify.sh"
-BUNDLE_ID="io.github.kawsarwn.claude-notify"
+BUNDLE_ID="io.github.kawsarwn.claude-notify.glass"
 LSREGISTER=/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister
 
 [ "$(uname)" = "Darwin" ] || { echo "ClaudeNotify only works on macOS." >&2; exit 1; }
